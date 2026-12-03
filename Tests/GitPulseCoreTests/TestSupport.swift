@@ -4,7 +4,7 @@ import Testing
 
 /// `UserDefaults` that keeps values in memory, so tests never write a plist to
 /// `~/Library/Preferences` (cfprefsd can recreate deleted files after the run).
-final class InMemoryDefaults: UserDefaults, @unchecked Sendable {
+final class InMemoryDefaults: UserDefaults {
     private let lock = NSLock()
     private var storage: [String: Any] = [:]
 
