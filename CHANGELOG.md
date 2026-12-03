@@ -9,7 +9,7 @@ Each release's GitHub notes are taken from its section below, so add an entry be
 
 ### Added
 
-- **Settings… → Account** shows the signed-in login and where the token comes from, with **Sign Out** and a pointer to revoking GitPulse on GitHub.
+- **Settings… → Account** shows the signed-in login, where the token comes from, the last successful refresh and the GitHub API requests left, with **Sign Out** and a pointer to revoking GitPulse on GitHub.
 
 ### Changed
 

@@ -15,6 +15,18 @@ public struct SettingsView: View {
                 if let source = session.tokenSource {
                     LabeledContent("Signed in as", value: session.viewerLogin.map(\.githubMention) ?? "…")
                     LabeledContent("Token from", value: source.label)
+                    LabeledContent("Last refresh") {
+                        if let lastRefreshedAt = session.lastRefreshedAt {
+                            Text(lastRefreshedAt, format: .dateTime.hour().minute().second())
+                        } else {
+                            Text("Not yet")
+                        }
+                    }
+                    if let rateLimit = session.rateLimit {
+                        LabeledContent("GitHub API requests left") {
+                            Text("\(rateLimit.remaining) of \(rateLimit.limit), resets at \(rateLimit.resetAt.formatted(date: .omitted, time: .shortened))")
+                        }
+                    }
                     Button("Sign Out") {
                         session.signOut()
                     }

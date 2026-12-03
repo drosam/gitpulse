@@ -171,6 +171,14 @@ struct DashboardDecodingTests {
         return try JSONSerialization.data(withJSONObject: envelope)
     }
 
+    @Test func decodesRateLimit() throws {
+        let json = try #require(String(data: fixture("dashboard"), encoding: .utf8))
+            .replacingOccurrences(of: #""viewer": { "login": "octocat" },"#, with: #""viewer": { "login": "octocat" }, "rateLimit": { "limit": 5000, "remaining": 4321, "resetAt": "2026-01-10T12:00:00Z" },"#)
+        let rateLimit = try #require(try GitHubClient.decodeDashboard(Data(json.utf8)).rateLimit)
+        #expect(rateLimit == Dashboard.RateLimit(limit: 5000, remaining: 4321, resetAt: date("2026-01-10T12:00:00Z")))
+        #expect(try GitHubClient.decodeDashboard(fixture("dashboard")).rateLimit == nil)
+    }
+
     @Test func decodesHeadCommit() throws {
         let json = try #require(String(data: fixture("dashboard"), encoding: .utf8))
             .replacingOccurrences(of: #""statusCheckRollup": { "state": "SUCCESS" }"#, with: #""oid": "abc123", "statusCheckRollup": { "state": "SUCCESS" }"#)

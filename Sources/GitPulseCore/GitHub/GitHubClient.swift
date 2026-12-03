@@ -14,6 +14,14 @@ struct Dashboard: Sendable {
     /// A search behind this pane matched more PRs than it returned.
     var myPRsTruncated = false
     var reviewRequestsTruncated = false
+    /// GraphQL API budget after this fetch; nil when GitHub didn't report it.
+    var rateLimit: RateLimit? = nil
+
+    struct RateLimit: Sendable, Equatable, Decodable {
+        var limit: Int
+        var remaining: Int
+        var resetAt: Date
+    }
 }
 
 enum GitHubError: LocalizedError, Equatable {
@@ -89,6 +97,7 @@ struct GitHubClient: Sendable {
           $mergedAuthored: String!, $mergedAssigned: String!, $tracked: [ID!]!
         ) {
           viewer { login }
+          rateLimit { limit remaining resetAt }
           mine: search(query: $mine, type: ISSUE, first: 50) {
             issueCount
             nodes { ...prFields }
@@ -224,7 +233,8 @@ struct GitHubClient: Sendable {
             requestedReviewIDs: Set(payload.reviews.nodes.compactMap { $0?.pullRequest?.id }).subtracting(myPRIDs),
             recentlyMerged: recentlyMerged,
             myPRsTruncated: payload.mine.isTruncated || payload.assigned.isTruncated,
-            reviewRequestsTruncated: payload.reviews.isTruncated || payload.reviewed.isTruncated || payload.commented.isTruncated
+            reviewRequestsTruncated: payload.reviews.isTruncated || payload.reviewed.isTruncated || payload.commented.isTruncated,
+            rateLimit: payload.rateLimit
         )
     }
 }
@@ -254,6 +264,7 @@ private struct GraphQLError: Decodable {
 
 private struct Payload: Decodable {
     var viewer: Viewer
+    var rateLimit: Dashboard.RateLimit?
     var mine: SearchResult
     var assigned: SearchResult
     var reviews: SearchResult
