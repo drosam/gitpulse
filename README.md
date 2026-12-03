@@ -184,4 +184,6 @@ Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-[MIT](LICENSE) © David Rosa Moncayo
+[MIT](LICENSE) © David Rosa Moncayo. Third-party notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+GitPulse is not affiliated with or endorsed by GitHub.
