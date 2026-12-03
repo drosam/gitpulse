@@ -132,6 +132,7 @@ jobs:
           subject-path: |
             out/dist/GitPulse-${{ needs.build.outputs.version }}.zip
             out/dist/GitPulse-${{ needs.build.outputs.version }}.dmg
+            out/dist/SHA256SUMS.txt
 
       - name: Create GitHub release
         env:
