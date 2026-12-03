@@ -53,6 +53,11 @@ jobs:
           if ! Scripts/changelog-section.sh "$VERSION" > release-notes.md 2>/dev/null; then
             Scripts/changelog-section.sh "${VERSION%%-*}" > release-notes.md
           fi
+          # The version heading needs its link reference at the bottom of CHANGELOG.md.
+          if ! awk -v a="[$VERSION]: " -v b="[${VERSION%%-*}]: " 'index($0, a) == 1 || index($0, b) == 1 { found = 1 } END { exit !found }' CHANGELOG.md; then
+            echo "::error::CHANGELOG.md has no [$VERSION]: link reference"
+            exit 1
+          fi
           cat >> release-notes.md <<'EOF'
 
           ---
