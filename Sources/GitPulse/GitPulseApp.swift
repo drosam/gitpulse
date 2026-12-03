@@ -81,7 +81,7 @@ struct GitPulseApp: App {
 
 /// Starts as a regular app (also needed when launched via `swift run`, which
 /// has no bundle), then drops to accessory — menubar only, no Dock icon —
-/// whenever the main window closes.
+/// once the last app window (main or Settings) closes.
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -105,8 +105,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     @objc private func windowWillClose(_ notification: Notification) {
-        guard let window = notification.object as? NSWindow,
-              window.identifier?.rawValue.hasPrefix("main") == true else { return }
-        NSApp.setActivationPolicy(.accessory)
+        guard let window = notification.object as? NSWindow, window.canBecomeMain else { return }
+        let otherWindowOpen = NSApp.windows.contains { $0 !== window && $0.isVisible && $0.canBecomeMain }
+        if !otherWindowOpen {
+            NSApp.setActivationPolicy(.accessory)
+        }
     }
 }
