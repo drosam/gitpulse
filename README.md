@@ -33,7 +33,8 @@ Upgrade with `brew upgrade --cask gitpulse`.
 
    ```sh
    grep "GitPulse-<version>.zip" SHA256SUMS.txt | shasum -a 256 -c
-   gh attestation verify GitPulse-<version>.zip --repo drosam/gitpulse
+   gh attestation verify GitPulse-<version>.zip --repo drosam/gitpulse \
+     --signer-workflow drosam/gitpulse/.github/workflows/release.yml
    ```
 
    The attestation proves the file was built by this repository's release workflow.
