@@ -12,7 +12,7 @@ Thanks for helping. Bug reports, docs fixes, and focused pull requests are all w
   sudo xcodebuild -license accept
   ```
 
-  Command Line Tools alone are not enough. In SDK 27, SwiftUI's `@State` is a macro whose `SwiftUIMacros` plugin ships only with Xcode, and SwiftPM finds the Swift Testing macros reliably only through Xcode. CI uses Xcode on `macos-26` runners.
+  Command Line Tools alone are not enough. In SDK 27, SwiftUI's `@State` is a macro whose `SwiftUIMacros` plugin ships only with Xcode, and SwiftPM finds the Swift Testing macros reliably only through Xcode. CI uses Xcode on `macos-26` runners; Xcode 16 and macOS 15 are supported targets but not tested in CI.
 
 ```sh
 git clone https://github.com/drosam/gitpulse.git

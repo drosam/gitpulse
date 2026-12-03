@@ -47,7 +47,7 @@ Upgrade with `brew upgrade --cask gitpulse`.
 
 ### Build from source
 
-Requires full Xcode 16 or later, selected with `sudo xcode-select -s /Applications/Xcode.app/Contents/Developer`. Command Line Tools alone are not enough: CLT 27 does not ship the plugin SwiftUI needs for `@State`.
+Requires full Xcode 16 or later (CI builds with Xcode on macOS 26; Xcode 16 and macOS 15 are not tested), selected with `sudo xcode-select -s /Applications/Xcode.app/Contents/Developer`. Command Line Tools alone are not enough: CLT 27 does not ship the plugin SwiftUI needs for `@State`.
 
 ```sh
 git clone https://github.com/drosam/gitpulse.git
