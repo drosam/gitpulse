@@ -29,6 +29,7 @@ swift build
 | `Tests/GitPulseCoreTests/` | Swift Testing suites and JSON fixtures |
 | `Scripts/build-app.sh` | Builds and ad-hoc signs `GitPulse.app` (used by `make app`/`dev`/`install` and CI) |
 | `Scripts/changelog-section.sh` | Extracts a version's release notes from `CHANGELOG.md` |
+| `Scripts/verify-app.sh` | Checks a universal build's slices, signature, hardened runtime and version (CI and release) |
 | `packaging/homebrew/gitpulse.rb` | Reference copy of the Homebrew cask |
 
 ## Common tasks

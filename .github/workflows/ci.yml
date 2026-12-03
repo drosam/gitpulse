@@ -37,15 +37,7 @@ jobs:
         run: UNIVERSAL=1 VERSION=0.0.0-ci Scripts/build-app.sh
 
       - name: Verify app
-        run: |
-          set -euo pipefail
-          app=.build/app/GitPulse.app
-          archs="$(lipo -archs "$app/Contents/MacOS/GitPulse")"
-          for required in arm64 x86_64; do
-            grep -qw "$required" <<<"$archs" || { echo "::error::missing $required slice (have: $archs)"; exit 1; }
-          done
-          codesign --verify --deep --strict --verbose "$app"
-          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist")" = "0.0.0-ci"
+        run: Scripts/verify-app.sh 0.0.0-ci
 
   shellcheck:
     runs-on: ubuntu-latest

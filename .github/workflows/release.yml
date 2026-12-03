@@ -71,16 +71,7 @@ jobs:
         run: UNIVERSAL=1 Scripts/build-app.sh
 
       - name: Verify app
-        run: |
-          set -euo pipefail
-          app=.build/app/GitPulse.app
-          archs="$(lipo -archs "$app/Contents/MacOS/GitPulse")"
-          for required in arm64 x86_64; do
-            grep -qw "$required" <<<"$archs" || { echo "::error::missing $required slice (have: $archs)"; exit 1; }
-          done
-          codesign --verify --deep --strict --verbose "$app"
-          plist_version="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist")"
-          test "$plist_version" = "$VERSION" || { echo "::error::Info.plist version $plist_version != $VERSION"; exit 1; }
+        run: Scripts/verify-app.sh "$VERSION"
 
       - name: Package ZIP and DMG
         run: |
