@@ -12,7 +12,7 @@ Thanks for helping. Bug reports, docs fixes, and focused pull requests are all w
   sudo xcodebuild -license accept
   ```
 
-  Command Line Tools alone are not enough. In SDK 27, SwiftUI's `@State` is a macro whose `SwiftUIMacros` plugin ships only with Xcode, and SwiftPM finds the Swift Testing macros reliably only through Xcode. CI uses Xcode on `macos-26` runners.
+  Command Line Tools alone are not enough. In SDK 27, SwiftUI's `@State` is a macro whose `SwiftUIMacros` plugin ships only with Xcode, and SwiftPM finds the Swift Testing macros reliably only through Xcode. CI uses Xcode on `macos-26` runners; Xcode 16 and macOS 15 are supported targets but not tested in CI.
 
 ```sh
 git clone https://github.com/drosam/gitpulse.git
@@ -29,6 +29,7 @@ swift build
 | `Tests/GitPulseCoreTests/` | Swift Testing suites and JSON fixtures |
 | `Scripts/build-app.sh` | Builds and ad-hoc signs `GitPulse.app` (used by `make app`/`dev`/`install` and CI) |
 | `Scripts/changelog-section.sh` | Extracts a version's release notes from `CHANGELOG.md` |
+| `Scripts/verify-app.sh` | Checks a universal build's slices, signature, hardened runtime and version (CI and release) |
 | `packaging/homebrew/gitpulse.rb` | Reference copy of the Homebrew cask |
 
 ## Common tasks
@@ -89,6 +90,9 @@ Tags `vX.Y.Z-(alpha|beta|rc)[.N]` are published as prereleases and don't touch t
 
 ### One-time release setup
 
-- A `release` environment in this repository with you as required reviewer.
-- A GitHub App installed on `drosam/homebrew-tap` with **Contents: read and write**. Store its client ID as the `TAP_APP_CLIENT_ID` variable and its private key as the `TAP_APP_PRIVATE_KEY` secret, in the `release` environment or at repository level.
+- A `release` environment in this repository with you as required reviewer and a deployment tag rule allowing only `v*`.
+- Immutable releases turned on (Settings -> General -> Releases), so published assets and tags can't be replaced.
+- Actions limited to GitHub-owned actions with SHA pinning required, and the `main` ruleset bypass set to pull requests only, so CI runs before changes land.
+- A GitHub App installed on `drosam/homebrew-tap` with **Contents: read and write**. Store its client ID as the `TAP_APP_CLIENT_ID` variable and its private key as the `TAP_APP_PRIVATE_KEY` secret, both in the `release` environment (not at repository level, so only approved `v*` releases can use them).
 - `Casks/gitpulse.rb` present in the tap. A reference copy is in `packaging/homebrew/gitpulse.rb`. The release job only rewrites `version` and `sha256`, so copy any other change (such as `zap` paths) to the tap by hand.
+- Each release needs a `[X.Y.Z]: ` link reference at the bottom of `CHANGELOG.md`; the build job fails without one.

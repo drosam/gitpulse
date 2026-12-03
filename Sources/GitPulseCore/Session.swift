@@ -248,6 +248,7 @@ public final class Session {
         lastMyPullRequestIDs = []
         fetchedRepositories = nil
         fetchedDashboard = nil
+        lastRefreshedAt = nil
     }
 
     public var hasUnread: Bool { !visibleUnreadURLs.isEmpty }
@@ -274,8 +275,11 @@ public final class Session {
     /// A token GitPulse can't delete (environment or gh CLI), offered on the sign-in screen after sign-out.
     private(set) var externalTokenSource: TokenSource?
     var viewerLogin: String? { fetchedDashboard?.viewer }
+    /// When GitHub last returned a dashboard; nil until the first successful fetch.
+    private(set) var lastRefreshedAt: Date?
+    var rateLimit: Dashboard.RateLimit? { fetchedDashboard?.rateLimit }
 
-    public func start() async {
+    func start() async {
         if case .authorizing = state { return }
         if token == nil {
             if defaults.bool(forKey: Self.signedOutKey) {
@@ -536,6 +540,7 @@ public final class Session {
             return try await fetchDashboard(token: token, afterAccountSwitch: true)
         }
         rateLimitedUntil = nil
+        lastRefreshedAt = Date()
         if let fetchedRepositories, fetchedRepositories != repositories {
             hasSeededReviewRequests = false
             hasSeededMerged = false
@@ -707,7 +712,8 @@ public final class Session {
             requestedReviewIDs: dashboard.requestedReviewIDs,
             recentlyMerged: dashboard.recentlyMerged,
             myPRsTruncated: dashboard.myPRsTruncated,
-            reviewRequestsTruncated: dashboard.reviewRequestsTruncated
+            reviewRequestsTruncated: dashboard.reviewRequestsTruncated,
+            rateLimit: dashboard.rateLimit
         )
     }
 

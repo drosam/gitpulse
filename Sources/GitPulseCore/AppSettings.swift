@@ -50,9 +50,8 @@ public final class AppSettings {
         didSet { defaults.set(showHiddenPullRequests, forKey: Self.showHiddenPullRequestsKey) }
     }
 
-    var launchAtLogin: Bool {
-        didSet { defaults.set(launchAtLogin, forKey: Self.launchAtLoginKey) }
-    }
+    /// Mirrors `SMAppService.mainApp.status`; not persisted.
+    var launchAtLogin: Bool
 
     var repositoryScope: RepositoryScope {
         didSet { defaults.set(repositoryScope.rawValue, forKey: Self.repositoryScopeKey) }
@@ -115,7 +114,6 @@ public final class AppSettings {
     private static let showDockBadgeKey = "settings.showDockBadge"
     private static let showUnreadDotsKey = "settings.showUnreadDots"
     private static let showHiddenPullRequestsKey = "settings.showHiddenPullRequests"
-    private static let launchAtLoginKey = "settings.launchAtLogin"
     private static let repositoryScopeKey = "settings.repositoryScope"
     private static let pullRequestSortKey = "settings.pullRequestSort"
     private static let selectedRepositoriesKey = "settings.selectedRepositories"

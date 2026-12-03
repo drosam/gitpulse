@@ -90,6 +90,21 @@ struct SessionListRulesTests {
         #expect(harness.session.refreshError == nil)
     }
 
+    @Test func statusShowsLastSuccessfulRefreshAndRateLimit() async throws {
+        let harness = SessionHarness()
+        #expect(harness.session.lastRefreshedAt == nil)
+        var dashboard = makeDashboard(mine: [older])
+        dashboard.rateLimit = Dashboard.RateLimit(limit: 5000, remaining: 4999, resetAt: date("2026-01-10T12:00:00Z"))
+        await harness.load(dashboard)
+
+        let refreshedAt = try #require(harness.session.lastRefreshedAt)
+        #expect(harness.session.rateLimit?.remaining == 4999)
+
+        await harness.source.failNext(with: GitHubError.http(500, nil))
+        await harness.session.refresh()
+        #expect(harness.session.lastRefreshedAt == refreshedAt)
+    }
+
     @Test func pendingMergedRowStaysUntilRead() async {
         let harness = SessionHarness()
         let open = makePR("A")

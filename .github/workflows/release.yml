@@ -13,6 +13,7 @@ concurrency:
 jobs:
   build:
     runs-on: macos-26
+    timeout-minutes: 30
     permissions:
       contents: read
     outputs:
@@ -52,13 +53,18 @@ jobs:
           if ! Scripts/changelog-section.sh "$VERSION" > release-notes.md 2>/dev/null; then
             Scripts/changelog-section.sh "${VERSION%%-*}" > release-notes.md
           fi
+          # The version heading needs its link reference at the bottom of CHANGELOG.md.
+          if ! awk -v a="[$VERSION]: " -v b="[${VERSION%%-*}]: " 'index($0, a) == 1 || index($0, b) == 1 { found = 1 } END { exit !found }' CHANGELOG.md; then
+            echo "::error::CHANGELOG.md has no [$VERSION]: link reference"
+            exit 1
+          fi
           cat >> release-notes.md <<'EOF'
 
           ---
 
           > **Unsigned build.** GitPulse is not notarized. The Homebrew cask removes the quarantine flag automatically. For the DMG/ZIP, open GitPulse once, then click **Open Anyway** in **System Settings → Privacy & Security**, or run `xattr -dr com.apple.quarantine /Applications/GitPulse.app`.
 
-          Verify downloads with `SHA256SUMS.txt` and `gh attestation verify <file> --repo drosam/gitpulse`.
+          Verify downloads with `SHA256SUMS.txt` and `gh attestation verify <file> --repo drosam/gitpulse --signer-workflow drosam/gitpulse/.github/workflows/release.yml`.
           EOF
 
       - name: Unit tests
@@ -70,16 +76,7 @@ jobs:
         run: UNIVERSAL=1 Scripts/build-app.sh
 
       - name: Verify app
-        run: |
-          set -euo pipefail
-          app=.build/app/GitPulse.app
-          archs="$(lipo -archs "$app/Contents/MacOS/GitPulse")"
-          for required in arm64 x86_64; do
-            grep -qw "$required" <<<"$archs" || { echo "::error::missing $required slice (have: $archs)"; exit 1; }
-          done
-          codesign --verify --deep --strict --verbose "$app"
-          plist_version="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist")"
-          test "$plist_version" = "$VERSION" || { echo "::error::Info.plist version $plist_version != $VERSION"; exit 1; }
+        run: Scripts/verify-app.sh "$VERSION"
 
       - name: Package ZIP and DMG
         run: |
@@ -108,6 +105,7 @@ jobs:
   publish:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     environment: release
     permissions:
       contents: write
@@ -132,6 +130,7 @@ jobs:
           subject-path: |
             out/dist/GitPulse-${{ needs.build.outputs.version }}.zip
             out/dist/GitPulse-${{ needs.build.outputs.version }}.dmg
+            out/dist/SHA256SUMS.txt
 
       - name: Create GitHub release
         env:

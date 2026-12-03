@@ -33,7 +33,8 @@ Upgrade with `brew upgrade --cask gitpulse`.
 
    ```sh
    grep "GitPulse-<version>.zip" SHA256SUMS.txt | shasum -a 256 -c
-   gh attestation verify GitPulse-<version>.zip --repo drosam/gitpulse
+   gh attestation verify GitPulse-<version>.zip --repo drosam/gitpulse \
+     --signer-workflow drosam/gitpulse/.github/workflows/release.yml
    ```
 
    The attestation proves the file was built by this repository's release workflow.
@@ -46,7 +47,7 @@ Upgrade with `brew upgrade --cask gitpulse`.
 
 ### Build from source
 
-Requires full Xcode 16 or later, selected with `sudo xcode-select -s /Applications/Xcode.app/Contents/Developer`. Command Line Tools alone are not enough: CLT 27 does not ship the plugin SwiftUI needs for `@State`.
+Requires full Xcode 16 or later (CI builds with Xcode on macOS 26; Xcode 16 and macOS 15 are not tested), selected with `sudo xcode-select -s /Applications/Xcode.app/Contents/Developer`. Command Line Tools alone are not enough: CLT 27 does not ship the plugin SwiftUI needs for `@State`.
 
 ```sh
 git clone https://github.com/drosam/gitpulse.git
@@ -130,7 +131,7 @@ The device flow uses a registered OAuth app (client ID in `Sources/GitPulseCore/
 
 The token needs the `repo` scope (covers private-repo search) and `read:org` (lets search see org PRs). GitPulse only reads; it never writes to GitHub. Classic personal access tokens with those scopes also work via `GITHUB_TOKEN`.
 
-**Settings… → Account** shows the signed-in login, where the token comes from, and **Sign Out**. Signing out deletes the Keychain token and this account's hidden and unread state, and GitPulse stays signed out across relaunches even if `GITHUB_TOKEN` or `gh` still has a token; the sign-in screen then offers **Use GITHUB_TOKEN** or **Use GitHub CLI Token** to sign back in with it. Signing out doesn't revoke GitPulse's access on GitHub: revoke it under **Authorized OAuth Apps** at [github.com/settings/applications](https://github.com/settings/applications).
+**Settings… → Account** shows the signed-in login, where the token comes from, the time of the last successful refresh, how many GitHub API requests are left, and **Sign Out**. Signing out deletes the Keychain token and this account's hidden and unread state, and GitPulse stays signed out across relaunches even if `GITHUB_TOKEN` or `gh` still has a token; the sign-in screen then offers **Use GITHUB_TOKEN** or **Use GitHub CLI Token** to sign back in with it. Signing out doesn't revoke GitPulse's access on GitHub: revoke it under **Authorized OAuth Apps** at [github.com/settings/applications](https://github.com/settings/applications).
 
 ## Privacy
 
@@ -184,4 +185,6 @@ Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-[MIT](LICENSE) © David Rosa Moncayo
+[MIT](LICENSE) © David Rosa Moncayo. Third-party notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+GitPulse is not affiliated with or endorsed by GitHub.

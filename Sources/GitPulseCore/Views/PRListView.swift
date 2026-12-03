@@ -239,6 +239,7 @@ struct PRRow: View {
                 .buttonStyle(.plain)
                 .padding(.top, 4)
                 .help("Unread notification — click to view, press space to dismiss")
+                .accessibilityLabel("Show unread notifications")
                 .popover(isPresented: $isShowingNotifications, arrowEdge: .trailing) {
                     UnreadNotificationsView(
                         notifications: unreadNotifications,
@@ -269,14 +270,8 @@ struct PRRow: View {
         .contentShape(Rectangle())
         .opacity(isHidden ? 0.55 : 1)
         .background(isHidden ? Color.secondary.opacity(0.08) : (isHovering ? Color.primary.opacity(0.06) : .clear), in: RoundedRectangle(cornerRadius: 6))
-        .onHover { hovering in
-            isHovering = hovering
-            if hovering {
-                NSCursor.pointingHand.push()
-            } else {
-                NSCursor.pop()
-            }
-        }
+        .onHover { isHovering = $0 }
+        .pointerStyle(.link)
         .onTapGesture {
             open()
         }
@@ -309,14 +304,17 @@ struct PRRow: View {
             GitMergeIcon()
                 .foregroundStyle(.purple)
                 .help("Merged pull request")
+                .accessibilityLabel("Merged pull request")
         } else if isQueued {
             MergeQueueIcon()
                 .foregroundStyle(Self.queuedGold)
                 .help("Waiting in the merge queue")
+                .accessibilityLabel("Waiting in the merge queue")
         } else {
             PullRequestIcon(isDraft: pullRequest.isDraft)
                 .foregroundStyle(pullRequest.isDraft ? Color.secondary : Color.green)
                 .help(pullRequest.isDraft ? "Draft pull request" : "Open pull request")
+                .accessibilityLabel(pullRequest.isDraft ? "Draft pull request" : "Open pull request")
         }
     }
 
@@ -330,14 +328,17 @@ struct PRRow: View {
             Image(systemName: "checkmark")
                 .font(.caption.bold())
                 .foregroundStyle(.green)
+                .accessibilityLabel("Checks passed")
         case .failure, .error:
             Image(systemName: "xmark")
                 .font(.caption.bold())
                 .foregroundStyle(.red)
+                .accessibilityLabel("Checks failed")
         case .pending, .expected:
             Image(systemName: "circle.fill")
                 .font(.system(size: 7))
                 .foregroundStyle(.yellow)
+                .accessibilityLabel("Checks running")
         case nil:
             EmptyView()
         }

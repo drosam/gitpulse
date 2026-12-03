@@ -9,7 +9,7 @@ Each release's GitHub notes are taken from its section below, so add an entry be
 
 ### Added
 
-- **Settings… → Account** shows the signed-in login and where the token comes from, with **Sign Out** and a pointer to revoking GitPulse on GitHub.
+- **Settings… → Account** shows the signed-in login, where the token comes from, the last successful refresh and the GitHub API requests left, with **Sign Out** and a pointer to revoking GitPulse on GitHub.
 
 ### Changed
 
@@ -52,6 +52,10 @@ Each release's GitHub notes are taken from its section below, so add an entry be
 - CI results on a new commit are announced even when the checks finished between two refreshes, so a second failure in a row is no longer missed.
 - Two comments or reviews posted in the same second on one pull request now both show as unread instead of one replacing the other.
 - Notifications that arrive while GitPulse is in front now also stay in Notification Center, and the sound setting is disabled while banners are off (it had no effect).
+- The Dock icon now goes away after closing Settings when the main window is not open.
+- The hand cursor no longer sticks after a hovered row disappears, for example when opening a merged pull request.
+- In demo mode, "Start GitPulse at login" is disabled so it can no longer change the real login item.
+- VoiceOver now reads labels for the unread dot, the pull request state icons and the check icons.
 - Overlapping refreshes no longer apply an older response over a newer one, and a refresh finishing after sign-out no longer brings the dashboard back.
 - A pull request's icon no longer turns into a magenta square after it enters the merge queue or merges while GitPulse is open.
 
