@@ -53,6 +53,8 @@ public struct SettingsView: View {
                         }
                     }
                 ))
+                // Demo builds must not register themselves as the real login item.
+                .disabled(DemoMode.isEnabled)
                 if let launchAtLoginError {
                     Text("Could not update login item: \(launchAtLoginError)")
                         .font(.caption)
