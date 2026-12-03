@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
+  - name: Ask a question
+    url: https://github.com/drosam/gitpulse/issues/new?template=feature_request.yml&title=Question%3A%20
+    about: Open an issue titled "Question:" and describe what you need.
   - name: Report a security vulnerability
     url: https://github.com/drosam/gitpulse/security/advisories/new
     about: Please report security issues privately.
