@@ -269,14 +269,8 @@ struct PRRow: View {
         .contentShape(Rectangle())
         .opacity(isHidden ? 0.55 : 1)
         .background(isHidden ? Color.secondary.opacity(0.08) : (isHovering ? Color.primary.opacity(0.06) : .clear), in: RoundedRectangle(cornerRadius: 6))
-        .onHover { hovering in
-            isHovering = hovering
-            if hovering {
-                NSCursor.pointingHand.push()
-            } else {
-                NSCursor.pop()
-            }
-        }
+        .onHover { isHovering = $0 }
+        .pointerStyle(.link)
         .onTapGesture {
             open()
         }

@@ -53,6 +53,7 @@ Each release's GitHub notes are taken from its section below, so add an entry be
 - Two comments or reviews posted in the same second on one pull request now both show as unread instead of one replacing the other.
 - Notifications that arrive while GitPulse is in front now also stay in Notification Center, and the sound setting is disabled while banners are off (it had no effect).
 - The Dock icon now goes away after closing Settings when the main window is not open.
+- The hand cursor no longer sticks after a hovered row disappears, for example when opening a merged pull request.
 - Overlapping refreshes no longer apply an older response over a newer one, and a refresh finishing after sign-out no longer brings the dashboard back.
 - A pull request's icon no longer turns into a magenta square after it enters the merge queue or merges while GitPulse is open.
 
