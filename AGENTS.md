@@ -26,6 +26,7 @@ GitPulse is a native macOS SwiftUI menu bar app that tracks GitHub pull requests
 - Run `swift build` and `swift test` after code changes when feasible.
 - Tests use Swift Testing; never hit real GitHub in tests (inject `DashboardSource`, `TokenProvider`, or the `HTTP.Transport` of `DeviceFlow`/`GitHubClient`).
 - Do not add dependencies without explicit approval.
+- Workflows: pin actions by full commit SHA; use only GitHub-owned actions (`actions/*`) and download other tools in a `run` step with a pinned version and sha256 (see gitleaks in `ci.yml`). Dependabot does not update these.
 - Do not commit unless asked.
 - Do not kill/relaunch/install unless asked.
 
