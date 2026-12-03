@@ -28,10 +28,10 @@ jobs:
           swift --version
 
       - name: Build
-        run: swift build
+        run: swift build --build-tests -Xswiftc -warnings-as-errors
 
       - name: Unit tests
-        run: swift test
+        run: swift test -Xswiftc -warnings-as-errors
 
       - name: Universal app build
         run: UNIVERSAL=1 VERSION=0.0.0-ci Scripts/build-app.sh
