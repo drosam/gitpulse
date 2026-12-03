@@ -275,7 +275,7 @@ public final class Session {
     private(set) var externalTokenSource: TokenSource?
     var viewerLogin: String? { fetchedDashboard?.viewer }
 
-    public func start() async {
+    func start() async {
         if case .authorizing = state { return }
         if token == nil {
             if defaults.bool(forKey: Self.signedOutKey) {
