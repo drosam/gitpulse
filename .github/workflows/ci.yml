@@ -47,6 +47,17 @@ jobs:
           codesign --verify --deep --strict --verbose "$app"
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist")" = "0.0.0-ci"
 
+  shellcheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Lint shell scripts
+        run: shellcheck Scripts/*.sh
+
   secret-scan:
     runs-on: ubuntu-latest
     timeout-minutes: 10
