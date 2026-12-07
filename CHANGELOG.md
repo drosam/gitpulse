@@ -7,6 +7,8 @@ Each release's GitHub notes are taken from its section below, so add an entry be
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-07
+
 ### Added
 
 - **Settings… → Account** shows the signed-in login, where the token comes from, the last successful refresh and the GitHub API requests left, with **Sign Out** and a pointer to revoking GitPulse on GitHub.
@@ -85,5 +87,6 @@ First public release.
 - Only `https://github.com` links are opened from rows and notifications.
 - Error messages no longer include raw HTTP response bodies.
 
-[Unreleased]: https://github.com/drosam/gitpulse/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/drosam/gitpulse/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/drosam/gitpulse/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/drosam/gitpulse/releases/tag/v0.1.0
